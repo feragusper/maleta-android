@@ -19,6 +19,7 @@ enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 rootProject.name = "maleta-android"
 
+include(":features:search:data")
 include(":features:search:domain")
 include(":libraries:cache")
 include(":libraries:destination:data")
