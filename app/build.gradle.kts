@@ -16,6 +16,8 @@ android {
 
 dependencies {
     // The data modules are only here so Hilt can find their implementations.
+    implementation(projects.features.detail.data)
+    implementation(projects.features.detail.presentation)
     implementation(projects.features.search.data)
     implementation(projects.features.search.presentation)
     implementation(projects.libraries.design)
