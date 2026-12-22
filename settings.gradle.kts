@@ -18,3 +18,5 @@ dependencyResolutionManagement {
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 rootProject.name = "maleta-android"
+
+include(":libraries:outcome:domain")
