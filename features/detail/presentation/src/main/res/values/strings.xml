@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="detail_back">Volver</string>
+    <string name="detail_forecast">Próximos 7 días</string>
+    <string name="detail_temperatures">Mín. %1$s · Máx. %2$s</string>
+    <string name="detail_rain">Lluvia: %1$s</string>
+    <string name="detail_uv">Índice UV: %1$s</string>
+    <string name="detail_degrees">%1$d\u00A0°C</string>
+    <string name="detail_percentage">%1$d\u00A0%%</string>
+    <string name="detail_no_data">sin datos</string>
+    <string name="detail_attribution">Pronóstico de Open-Meteo.com · Lugares de GeoNames.org</string>
+</resources>
