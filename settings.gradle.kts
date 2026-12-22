@@ -22,6 +22,7 @@ rootProject.name = "maleta-android"
 include(":features:search:data")
 include(":features:search:domain")
 include(":libraries:cache")
+include(":libraries:design")
 include(":libraries:destination:data")
 include(":libraries:destination:domain")
 include(":libraries:network")
