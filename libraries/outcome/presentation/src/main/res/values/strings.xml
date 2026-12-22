@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="retry">Reintentar</string>
+    <string name="error_network">No hay conexión. Revisa tu red e inténtalo de nuevo.</string>
+    <string name="error_server">El servicio no responde ahora mismo. Inténtalo de nuevo más tarde.</string>
+    <string name="error_unknown">Algo ha ido mal. Inténtalo de nuevo.</string>
+</resources>
