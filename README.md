@@ -33,6 +33,10 @@ Requirements:
 
 ## Architecture
 
+> **This app is over-engineered on purpose.** Two screens do not need this many modules, convention
+> plugins or a design system: a single module with a package per layer would be enough. The structure
+> is here to show the foundations of an app that could grow to many features and teams.
+
 Each feature has its own presentation, domain and data modules, and features do not know about each
 other. What they have in common is in `libraries`, named after what each one offers. A library is
 only split into layers when it has more than one.
