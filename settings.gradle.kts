@@ -20,6 +20,8 @@ enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 rootProject.name = "maleta-android"
 
 include(":libraries:cache")
+include(":libraries:destination:data")
+include(":libraries:destination:domain")
 include(":libraries:network")
 include(":libraries:outcome:domain")
 include(":libraries:testing")
