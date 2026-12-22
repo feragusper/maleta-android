@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_label">¿A dónde viajas?</string>
+    <string name="search_clear">Borrar texto</string>
+    <string name="search_hint">Escribe un destino para ver qué tiempo hará.</string>
+    <string name="search_empty">No hemos encontrado ningún destino con ese nombre.</string>
+</resources>
