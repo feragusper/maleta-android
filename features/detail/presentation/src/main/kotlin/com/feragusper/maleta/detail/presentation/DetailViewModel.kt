@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.feragusper.maleta.detail.domain.DestinationForecast
 import com.feragusper.maleta.detail.domain.GetDestinationForecastUseCase
+import com.feragusper.maleta.detail.domain.GetPackingListUseCase
 import com.feragusper.maleta.outcome.domain.Outcome
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
@@ -21,6 +22,7 @@ import kotlinx.coroutines.flow.transformLatest
 class DetailViewModel @AssistedInject constructor(
     @Assisted private val destinationId: Long,
     private val getDestinationForecast: GetDestinationForecastUseCase,
+    private val getPackingList: GetPackingListUseCase,
 ) : ViewModel() {
 
     private val retries = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
@@ -42,7 +44,10 @@ class DetailViewModel @AssistedInject constructor(
     }
 
     private fun Outcome<DestinationForecast>.toUiState(): DetailUiState = when (this) {
-        is Outcome.Success -> DetailUiState.Ready(value)
+        is Outcome.Success -> DetailUiState.Ready(
+            forecast = value,
+            packingList = getPackingList(value.days),
+        )
         is Outcome.Failure -> DetailUiState.Error(error)
     }
 

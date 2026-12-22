@@ -1,6 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="detail_back">Volver</string>
+    <string name="detail_packing">Qué meter en la maleta</string>
+    <string name="packing_nothing_special">Nada especial</string>
+    <string name="packing_nothing_special_reason">Con lo de siempre vas bien</string>
+    <string name="packing_coat">Abrigo</string>
+    <string name="packing_coat_reason">Mínimas de %1$s</string>
+    <string name="packing_umbrella">Paraguas</string>
+    <plurals name="packing_umbrella_reason">
+        <item quantity="one">%1$d día con lluvia probable</item>
+        <item quantity="many">%1$d días con lluvia probable</item>
+        <item quantity="other">%1$d días con lluvia probable</item>
+    </plurals>
+    <string name="packing_light_clothes">Ropa ligera</string>
+    <string name="packing_light_clothes_reason">Máximas de %1$s</string>
+    <string name="packing_sunscreen">Protector solar</string>
+    <string name="packing_sunscreen_reason">Índice UV de hasta %1$d</string>
+
     <string name="detail_forecast">Próximos 7 días</string>
     <string name="detail_temperatures">Mín. %1$s · Máx. %2$s</string>
     <string name="detail_rain">Lluvia: %1$s</string>

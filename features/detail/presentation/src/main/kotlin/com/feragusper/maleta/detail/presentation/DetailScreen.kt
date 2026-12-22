@@ -20,6 +20,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -27,6 +28,7 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.feragusper.maleta.design.component.Emoji
+import com.feragusper.maleta.design.component.EmojiCard
 import com.feragusper.maleta.design.component.LoadingContent
 import com.feragusper.maleta.design.component.MaletaCard
 import com.feragusper.maleta.design.component.SectionTitle
@@ -37,6 +39,7 @@ import com.feragusper.maleta.destination.domain.Destination
 import com.feragusper.maleta.destination.domain.location
 import com.feragusper.maleta.detail.domain.DailyForecast
 import com.feragusper.maleta.detail.domain.DestinationForecast
+import com.feragusper.maleta.detail.domain.PackingItem
 import com.feragusper.maleta.outcome.domain.DomainError
 import com.feragusper.maleta.outcome.presentation.ErrorContent
 import java.time.LocalDate
@@ -100,6 +103,17 @@ private fun ReadyContent(uiState: DetailUiState.Ready, contentPadding: PaddingVa
         verticalArrangement = Arrangement.spacedBy(Spacing.small),
     ) {
         item { DestinationHeader(uiState.forecast.destination) }
+        item { SectionTitle(stringResource(R.string.detail_packing)) }
+        if (uiState.packingList.isEmpty()) {
+            item {
+                EmojiCard(
+                    emoji = "👌",
+                    title = stringResource(R.string.packing_nothing_special),
+                    supportingText = stringResource(R.string.packing_nothing_special_reason),
+                )
+            }
+        }
+        items(uiState.packingList) { PackingItemCard(it) }
         item { SectionTitle(stringResource(R.string.detail_forecast)) }
         items(uiState.forecast.days) { DayCard(it) }
         item {
@@ -125,6 +139,49 @@ private fun DestinationHeader(destination: Destination) {
         destination.location?.let {
             Text(text = it, style = MaterialTheme.typography.bodyLarge)
         }
+    }
+}
+
+@Composable
+private fun PackingItemCard(item: PackingItem) {
+    val coldOrRain = MaterialTheme.colorScheme.secondaryContainer
+    val heatOrSun = MaterialTheme.colorScheme.tertiaryContainer
+    when (item) {
+        is PackingItem.Coat -> EmojiCard(
+            emoji = "🧥",
+            title = stringResource(R.string.packing_coat),
+            supportingText = stringResource(
+                R.string.packing_coat_reason,
+                stringResource(R.string.detail_degrees, item.minTemp.roundToInt()),
+            ),
+            containerColor = coldOrRain,
+        )
+        is PackingItem.Umbrella -> EmojiCard(
+            emoji = "☔",
+            title = stringResource(R.string.packing_umbrella),
+            supportingText = pluralStringResource(
+                R.plurals.packing_umbrella_reason,
+                item.rainyDays,
+                item.rainyDays,
+            ),
+            containerColor = coldOrRain,
+        )
+        is PackingItem.LightClothes -> EmojiCard(
+            emoji = "👕",
+            title = stringResource(R.string.packing_light_clothes),
+            supportingText = stringResource(
+                R.string.packing_light_clothes_reason,
+                stringResource(R.string.detail_degrees, item.maxTemp.roundToInt()),
+            ),
+            containerColor = heatOrSun,
+        )
+        is PackingItem.Sunscreen -> EmojiCard(
+            emoji = "😎",
+            title = stringResource(R.string.packing_sunscreen),
+            supportingText =
+                stringResource(R.string.packing_sunscreen_reason, item.uvIndex.roundToInt()),
+            containerColor = heatOrSun,
+        )
     }
 }
 
@@ -189,7 +246,13 @@ private val PreviewForecast = DestinationForecast(
 @PreviewLightDark
 @Composable
 private fun ReadyPreview() = DetailScreenPreview(
-    DetailUiState.Ready(PreviewForecast),
+    DetailUiState.Ready(PreviewForecast, listOf(PackingItem.Coat(4.7), PackingItem.Umbrella(2))),
+)
+
+@PreviewLightDark
+@Composable
+private fun NothingSpecialPreview() = DetailScreenPreview(
+    DetailUiState.Ready(PreviewForecast, packingList = emptyList()),
 )
 
 @PreviewLightDark
