@@ -1,5 +1,7 @@
 # Maleta
 
+**English** · [Español](README.es.md)
+
 [![CI](https://github.com/feragusper/maleta-android/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/feragusper/maleta-android/actions/workflows/ci.yml?query=branch%3Amain)
 
 Android app that answers a simple question before a trip: what should I pack? Search for a
