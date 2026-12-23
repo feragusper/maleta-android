@@ -25,10 +25,13 @@ Requirements:
 - Android Studio with support for Android Gradle Plugin 9.5
 - Android SDK Platform 37.1
 - JDK 17 or newer
+- A device or emulator with Android 8.0 or newer
+
+Open the project in Android Studio and run `app`, or use the command line:
 
 ```bash
-./gradlew assembleDebug   # build the app
-./gradlew test            # run all the tests
+./gradlew installDebug   # install the app on the connected device
+./gradlew test           # run all the tests
 ```
 
 ## Architecture
@@ -75,16 +78,16 @@ build-logic          Gradle convention plugins
 
 ### Decisions
 
-- **MVI without a framework.** Each screen has one immutable state and a single `onIntent()` entry
-  point. There are no one-off events: every result is state.
-- **Flow.** The UI state of each screen is a `StateFlow` built from its inputs with `transformLatest`
-  and `stateIn`. Requests with a single response are `suspend` functions, not flows.
 - **Cancellation.** `transformLatest` cancels the previous search as soon as the text changes. The
   300 ms wait is a `delay()` inside it: with `debounce()` before it, the old request would stay alive
   during the wait and could still show its results. Cancelling also cancels the HTTP call.
 - **Cache.** In memory, for 3 minutes, with up to 50 entries and least-recently-used eviction. The key
   is the normalized query, so "Madrid" and " madrid " share an entry. Empty results are cached, errors
   are not, and expired data is never shown. The clock is injected, so tests do not wait.
+- **MVI without a framework.** Each screen has one immutable state and a single `onIntent()` entry
+  point. There are no one-off events: every result is state.
+- **Flow.** The UI state of each screen is a `StateFlow` built from its inputs with `transformLatest`
+  and `stateIn`. Requests with a single response are `suspend` functions, not flows.
 - **Navigation 3** is the current Jetpack navigation library for Compose, and the successor of
   Navigation Compose. The back stack is a plain list owned by the app.
 - **Navigation by id.** The detail only receives the destination id. A search also caches its results
