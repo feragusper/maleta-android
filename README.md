@@ -1,5 +1,7 @@
 # Maleta
 
+[![CI](https://github.com/feragusper/maleta-android/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/feragusper/maleta-android/actions/workflows/ci.yml?query=branch%3Amain)
+
 Android app that answers a simple question before a trip: what should I pack? Search for a
 destination to see its weather forecast for the next 7 days and what to put in the suitcase
 (*maleta*, in Spanish). The app texts are in Spanish.
@@ -33,6 +35,10 @@ Open the project in Android Studio and run `app`, or use the command line:
 ./gradlew installDebug   # install the app on the connected device
 ./gradlew test           # run all the tests
 ```
+
+GitHub Actions runs the tests and builds an APK on every push. To download it, sign in to GitHub, open
+the latest [CI run](https://github.com/feragusper/maleta-android/actions/workflows/ci.yml?query=branch%3Amain)
+and look for `app-debug.apk` under *Artifacts*.
 
 ## Architecture
 
